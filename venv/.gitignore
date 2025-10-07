@@ -1,0 +1,15 @@
+# Diretórios e arquivos de Ambiente Virtual (venv)
+venv/
+.venv/
+env/
+
+# Arquivos de Python Gerados
+*.pyc
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+
+# Arquivos de Banco de Dados e Logs (CRUCIAL para este projeto)
+# Seu banco de dados rastreia o último preço. Não deve ser versionado.
+priceTracker.db
+*.log
