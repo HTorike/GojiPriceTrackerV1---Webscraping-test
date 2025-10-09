@@ -31,12 +31,22 @@ def get_product_price_and_name(url):
 
         soup = BeautifulSoup(html_content, 'html.parser')
 
-        price_tag = soup.find('div', class_=PRICE_CLASS)
-        name_tag = soup.find('h1', class_=NAME_CLASS)
+        price_tag = soup.find(itemprop = 'price')
+        name_tag = soup.find(itemprop = 'name')
+
+        if not price_tag:
+            price_tag = soup.find('div', class_= PRICE_CLASS)
+
+        if not name_tag:
+            name_tag = soup.find('h1', class_= NAME_CLASS)
 
         if price_tag and name_tag:
 
-            price_text = price_tag.text.strip()
+            price_text = price_tag.get('content')
+
+            if not price_text:
+                price_text = price_tag.text.strip()
+
             product_name = name_tag.text.strip()
 
             clean_text = re.sub(r'[^\d,\.]', '', price_text)
