@@ -1,0 +1,51 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+    <h1>Dashboard de Rastreamento</h1>
+    
+    <p><a href="{% url 'add_track' %}">Adicionar Novo Rastreador</a></p>
+
+    <h2>Rastreadores Ativos</h2>
+    
+    <table border="1" cellpadding="10" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço Alvo</th>
+                <th>Último Preço (R$)</th>
+                <th>URL</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for track in tracks %}
+            <tr>
+                <td>{{ track.product_name|default:"Aguardando Scraping" }}</td>
+                <td>R$ {{ track.target_price }}</td>
+                <td>
+                    {% if track.last_price %}
+                        R$ {{ track.last_price }}
+                        {% if track.last_price <= track.target_price %}
+                            <span style="color: green;">(ALVO ATINGIDO!)</span>
+                        {% endif %}
+                    {% else %}
+                        Ainda não rastreado
+                    {% endif %}
+                </td>
+                <td><a href="{{ track.url }}" target="_blank">Abrir Produto</a></td>
+                <td>{{ track.email }}</td>
+                <td>
+                    <form method="POST" action="{% url 'delete_track' track.id %}" style="display:inline;">
+                        {% csrf_token %} <button type="submit" onclick="return confirm('Tem certeza que deseja excluir?');">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Nenhum produto sendo rastreado. Adicione um!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

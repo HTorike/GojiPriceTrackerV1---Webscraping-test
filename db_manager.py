@@ -36,8 +36,8 @@ def add_test_track (url, target_price, email):
 
 create_table()
 
-test_url = "https://www.pichau.com.br/placa-de-video-asrock-radeon-rx-9070-xt-steel-legend-dark-16gb-gddr6-256-bit-90-ga5vzz-00uanf-nac"
-test_target = 5500.00
+test_url = "https://www.pichau.com.br/placa-de-video-asrock-radeon-rx-9070-xt-steel-legend-16gb-gddr6-256-bit-90-ga5dzz-00uanf-nac"
+test_target = 5700.00
 test_email = "patrick231102@gmail.com"
 
 add_test_track(test_url, test_target, test_email)
